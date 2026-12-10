@@ -1,0 +1,55 @@
+Aqui estão as notas fiéis em pontos de bulas, traduzidas para o português europeu:
+
+* Arquitetura do autoencoder: 784 → 512 → 256 → 20 → 256 → 512 → 784
+* Com 20 variáveis latentes, o autoencoder profundo reconstrói melhor do que uma rede neural de duas camadas
+* As variáveis latentes não têm necessariamente uma interpretação direta
+* São um código privado aprendido para reconstruir exemplos
+* Uma variável não corresponde a uma característica visual específica
+* O valor está na representação conjunta, não na interpretação isolada de cada número
+* Reduzir o gargalo para 2 variáveis permite representar cada imagem como um ponto (x, y)
+* Imagens semelhantes tendem a receber códigos próximos
+* Algumas dígitos formam regiões; outros se sobrepõem
+* Duas dimensões facilitam a visualização, mas limitam a qualidade da reconstrução
+* Descodificação de pontos específicos: escolha coordenadas (x, y) em uma grade, envie cada par de valores para o decodificador e coloque a imagem produzida na posição correspondente na grade
+* Regiões com poucas exemplos podem gerar formas vagas ou implausíveis
+* Interpolação de variáveis latentes: combinação de parâmetros, usando variáveis latentes como parâmetros que descrevem a imagem
+* Codificar duas imagens resulta em dois vetores latentes
+* Procedimento: escolha duas imagens, determine as 20 variáveis latentes para cada uma, calcule a média entre cada par de valores correspondentes e forneça a lista resultante de 20 números ao decodificador para produzir uma imagem
+* A interpolação pode não produzir sempre valores intermediários plausíveis
+* Razões: a interpolação pode cruzar regiões densas do espaço latente, onde valores semelhantes representam dígitos diferentes; não há resposta clara à pergunta de como um dígito meio entre dois outros deve parecer; alguns valores interpolados podem cair em regiões do espaço latente sem exemplos próximos de treinamento
+* A estrutura do espaço latente é tão importante quanto o número de variáveis
+* Autoencoder treinado com o conjunto de dados MNIST: objetivo é comprimir e decomprimir uma imagem de um tigre
+* Procedimento: reduza a resolução da imagem do tigre para 28x28 pixels, para que ela corresponda à entrada da rede; o tigre é muito diferente do que a rede viu durante o treinamento; a rede tenta encontrar um dígito na imagem e produzir um resultado correspondente; o resultado parece combinar características de vários dígitos; o resultado não parece muito como o tigre
+* Um autoencoder pode apenas codificar e decodificar significativamente os tipos de dados com os quais foi treinado, pois aprendeu a atribuir significado às variáveis latentes nesse contexto
+* Autoencoder convolucional: usa convoluções para explorar a estrutura espacial das imagens
+* O encoder usa várias camadas convolucionais para reduzir gradualmente a imagem MNIST de 28x28 pixels para uma representação de 7x7
+* As convoluções usam filtros de 3x3 com padding zero
+* Começa com uma convolução de 16 filtros, seguida de pooling máximo com uma janela de 2x2, produzindo um tensor de 14x14x16
+* Em seguida, aplica uma convolução com 8 filtros e outro pooling máximo, obtendo um tensor de 7x7x8
+* A última camada do encoder usa três filtros e produz um tensor de 7x7x3
+* O gargalo contém 7x7x3 = 147 valores latentes
+* O decodificador usa upsampling e convoluções para reconstruir 28x28x1
+* Autoencoders para remoção de ruído: adicione ruído gaussiano às imagens para criar entradas ruidosas
+* Ideia-chave: durante o treinamento, começamos com imagens limpas e criamos versões ruidosas; a imagem ruidosa é a entrada para o autoencoder, enquanto a imagem original é o alvo; a rede aprende a remover ruído em vez de reproduzi-lo
+* Arquitetura usa convoluções e um gargalo de 7x7x32 = 1568 valores
+* Objetivo principal não é a compressão, mas a remoção de ruído e a preservação do dígito
+* Critério de sucesso é a limpeza da imagem e a preservação do dígito
+* Autoencoders variacionais (VAE): introduzem uma diferença em relação aos autoencoders anteriores
+* Em vez de produzir um valor único para cada variável latente, aprendam uma distribuição de valores possíveis
+* As VAE também diferem dos autoencoders anteriores no fato de encorajar as variáveis latentes a seguir uma distribuição probabilística definida
+* Objetivo é criar um espaço latente organizado, onde é possível escolher valores aleatórios e gerar novos exemplos que se assemelhem aos dados de treinamento
+* Como há amostragem aleatória, a mesma entrada pode produzir
+* Em um autoencoder tradicional, o encoder transforma cada entrada em um vetor de variáveis latentes.
+* Em uma VAE, o encoder produz parâmetros para uma distribuição para cada dimensão latente.
+* Para uma distribuição gaussiana, o encoder aprende que a variável latente deve ser escolhida de uma distribuição centrada em 2,3 com uma certa dispersão.
+* Uma distribuição gaussiana é descrita por sua média (centro) e desvio-padrão (dispersão).
+* Em 3D, duas distribuições gaussianas perpendiculares formam uma elevação acima do plano.
+* Objetivos da fase de treinamento: a reconstrução deve ser fiel à entrada, e as distribuições latentes devem aproximar a distribuição gaussiana-alvo.
+* Se apenas a reconstrução for focada, o modelo pode aprender códigos úteis, mas difíceis de amostrar.
+* Se for aplicada força excessiva à distribuição, a reconstrução pode perder detalhes.
+* Dificuldade de amostrar valores de uma distribuição e treinar a rede por backpropagação.
+* Solução: separe a amostragem em duas partes.
+* O encoder produz a média e a dispersão da distribuição.
+* Um valor aleatório é gerado de uma distribuição normal padrão e usado para deslocar e escalar o valor.
+* Isso separa a aleatoriedade dos parâmetros aprendidos e permite que os gradientes fluissem através da operação que depende da média e da dispersão.
+* Resultado: para cada variável latente, o encoder produz um valor para o centro da distribuição e outro para sua dispersão; a amostragem combina esses parâmetros com um valor aleatório.

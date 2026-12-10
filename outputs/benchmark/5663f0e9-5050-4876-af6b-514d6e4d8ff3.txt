@@ -1,0 +1,10 @@
+* Autoencoders profundos utilizam uma arquitetura de gargalo para comprimir dados de alta dimensão numa representação latente reduzida.
+* As variáveis latentes funcionam como um código privado conjunto onde os valores individuais carecem de interpretação direta, mas reconstroem coletivamente a entrada.
+* Reduzir o gargalo para duas dimensões facilita a visualização, onde imagens semelhantes se agrupam no espaço latente.
+* As variáveis latentes permitem a interpolação paramétrica entre imagens, embora as transições possam falhar em regiões densas ou onde os estados "intermédios" são indefinidos.
+* Os autoencoders exibem uma generalização limitada, como demonstrado pela falha do modelo em codificar corretamente imagens fora da distribuição, como um tigre.
+* Os autoencoders convolucionais utilizam filtros 3x3 e max pooling para preservar a estrutura espacial, reduzindo imagens 28x28 a um gargalo 7x7x3.
+* Treinar um autoencoder com entradas com ruído e alvos limpos força a rede a aprender características invariantes ao ruído.
+* Os Autoencoders Variacionais (VAEs) mapeiam as entradas para parâmetros de distribuição (média e desvio padrão) em vez de pontos latentes fixos.
+* Os VAEs utilizam um mecanismo para separar a amostragem aleatória dos parâmetros aprendidos, permitindo a propagação de gradiente através da componente estocástica.
+* Diferentes arquiteturas oferecem compromissos entre a preservação da estrutura espacial, a capacidade de reconstrução e a organização latente probabilística.

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific Article Summarizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <h1>Scientific Article Summarizer</h1>
+  <p>Carrega um artigo científico e obtém um resumo estruturado.</p>
+
+  <form id="form">
+    <h3>01. Documento científico</h3>
+    <label for="file">PDF ou TXT (máximo 30 MB)</label>
+    <input type="file" id="file" name="file" accept=".pdf,.txt" required>
+
+    <h3>02. Configuração</h3>
+    <label for="compression">Nível de compressão</label>
+    <select id="compression" name="compression">
+      <option value="low">Baixa (mais detalhe)</option>
+      <option value="medium" selected>Média</option>
+      <option value="high">Alta (mais curto)</option>
+    </select>
+    <input type="hidden" name="method" value="auto">
+
+    <button type="submit" id="submit">Gerar resumo</button>
+  </form>
+
+  <p id="loading" hidden>A analisar o artigo... pode demorar alguns minutos.</p>
+  <p id="error" role="alert" style="color:#b91c1c" hidden></p>
+
+  <section id="result" hidden>
+    <h2>Resumo gerado</h2>
+    <p id="stats"></p>
+    <div id="summary" style="white-space:pre-wrap; background:#fff; padding:20px; border-radius:10px; margin-bottom:16px"></div>
+    <button type="button" id="download">Exportar TXT</button>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

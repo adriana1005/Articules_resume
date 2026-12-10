@@ -1,0 +1,34 @@
+• Autoencoders são redes neuronais usadas para compressão de dados.
+• Objetivos dos autoencoders: conhecer os campos de utilização, compreender o modo de funcionamento global e o funcionamento dos seus módulos constituintes, interpretar os resultados produzidos.
+
+• Tipos de codificação:
+• Codificação com perdas: utilizam uma função de perda para minimizar a diferença entre a entrada e a saída.
+• Codificação sem perdas: não utilizam uma função de perda, mas sim uma função de regularização para evitar a memorização.
+
+• Mistura de conteúdo:
+• Mistura de pixeis: a rede mistura os pixeis da entrada com os pixeis da saída para obter uma representação mais compacta.
+• Mistura paramétrica: a rede mistura os parâmetros da entrada com os parâmetros da saída para obter uma representação mais compacta.
+
+• Arquitetura básica:
+• Entrada → codificador → gargalo latente → descodificador → reconstrução: a rede é composta por um codificador, um gargalo latente e um descodificador que trabalham juntos para compressão e decompressão dos dados.
+
+• Treinamento de um autoencoder:
+• O sistema é treinado com uma imagem de entrada repetidamente, a função de perda compara os pixeis do tigre original com os pixéis da saída do autoencoder.
+• O treinamento é importante para evitar a memorização da rede, que pode ocorrer se a rede for treinada apenas com uma imagem.
+
+• Perigo de memorizar:
+• Treinar apenas com uma imagem permite à rede memorizar essa imagem, o que pode afetar a qualidade da compressão e decompressão.
+
+• Autoencoder Profundo:
+• Arquitetura 784 → 512 → 256 → 20 → 256 → 512 → 784: a rede tem várias camadas de codificação e descodificação para obter uma representação mais compacta.
+• Codificador reduz dimensão: o codificador reduz a dimensão do espaço de entrada para obter uma representação mais compacta.
+• Descodificador expande dimensão: o descodificador expande a dimensão do espaço de saída para obter uma representação mais completa.
+
+• Significado dos valores latentes:
+• Não têm interpretação direta: os valores latentes não têm interpretação direta, mas sim são um código privado aprendido para reconstruir exemplos.
+• São um código privado aprendido: os valores latentes são um código privado aprendido pela rede para reconstruir exemplos, e não têm interpretação direta.
+
+• Autoencoder Variacional:
+• Codificador produz parâmetros de uma distribuição para cada dimensão latente: a rede produz parâmetros de uma distribuição para cada dimensão latente para obter uma representação mais compacta.
+• Estrutura probabilística do espaço latente: a rede produz uma estrutura probabilística do espaço latente para obter uma representação mais compacta.
+• Geração por amostragem: a rede gera exemplos de dados a partir dos valores latentes para obter uma representação mais completa.
