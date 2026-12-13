@@ -1,4 +1,17 @@
-"""Pipeline de sumarização: texto curto direto, texto longo em map-reduce."""
+"""Pipeline de sumarização: texto curto direto, texto longo em map-reduce.
+O que podes configurar (Options)
+Formato: em tópicos, num parágrafo ou dividido por secções.
+
+Tamanho: curto, médio ou longo.
+
+Nível: técnico (mais rigoroso/especializado) ou simples (mais acessível).
+
+Língua: português (pt) ou inglês (en).
+
+Estratégia: direto na língua escolhida ou resumir em inglês e traduzir no fim.
+
+
+"""
 
 from dataclasses import dataclass
 

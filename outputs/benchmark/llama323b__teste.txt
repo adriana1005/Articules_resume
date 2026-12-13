@@ -1,0 +1,5 @@
+• Os métodos de previsão de carga utilizados são o Multiple Linear Regression (MLR), Seasonal Auto Regressive Integrated Moving Average com Variáveis Exógenas (SARIMAX) e Long Short Term Memory (LSTM).
+• A análise foi realizada com dados de carga de eletricidade de uma universidade nigeriana, com foco em prever a carga de eletricidade para os dias de semana e fins de semana.
+• O modelo LSTM apresentou o melhor desempenho na previsão da carga de eletricidade, especialmente para a data 24 de Novembro de 2019 a 30 de Novembro de 2019.
+• O modelo LSTM apresentou erros de média absoluta (MAE) e raiz quadrada de erro médio (RMSE) mais baixos do que os modelos MLR e SARIMAX.
+• A análise sugere que a inclusão de variáveis adicionais, como temperatura e condições climáticas, pode melhorar o desempenho do modelo.

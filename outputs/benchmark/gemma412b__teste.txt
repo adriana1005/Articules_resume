@@ -1,0 +1,9 @@
+Aqui está a resumo dos artigos em bullet points:
+
+* O modelo LSTM é o melhor a realizar previsões de carga a curto prazo em universidades nigerianas.
+* O modelo LSTM superou os modelos MLR e SARIMAX.
+* O modelo SARIMAX desempenhou-se melhor no início de cada dia, mas teve dificuldades à medida que o dia avançava.
+* O modelo LSTM teve os erros mais baixos de segunda-feira 24 a sábado 30 de novembro de 2019.
+* As variáveis de entrada utilizadas foram a carga do horário anterior e a carga da semana anterior.
+* Os valores de MAE, MSE e RMSE do modelo LSTM foram geralmente mais baixos do que os dos modelos MLR e SARIMAX.
+* O futuro trabalho pode incorporar informações sobre temperatura e clima como variáveis exógenas adicionais.

@@ -177,5 +177,4 @@ def main(use_llm_judge: bool = False, judge_model: str | None = None):
 
 
 if __name__ == "__main__":
-    # Muda use_llm_judge=True se quiseres também pontuação automática por um modelo do Ollama
-    main(use_llm_judge=False, judge_model=None)
+    main(use_llm_judge=True, judge_model='llama3.1:8b')
